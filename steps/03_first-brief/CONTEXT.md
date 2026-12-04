@@ -10,7 +10,8 @@
    (none, their own recording, or a text-to-speech tool they name; **ask before any paid voice**), success criteria
    (length in seconds, shape, sound or silent), and anything the video must never say or show.
 2. Suggest 10–20 seconds, 9:16, three or four lines for a first video. Their call.
-3. Write `briefs/<YYYY-MM-DD>-<slug>.md`. Keep it to one screen. Show it and ask them to read every line.
+3. If step 02 chose words only, put `Footage: none (type and shapes only)` in the Visual direction section.
+4. Write `briefs/<YYYY-MM-DD>-<slug>.md`. Keep it to one screen. Show it and ask them to read every line.
 
 ## Output
 `steps/03_first-brief/output/brief.md`:

@@ -1,6 +1,6 @@
 # Step 00 · Setup
 
-**Time:** about 15 minutes · **You'll end with:** the tools installed and a test video made on your computer
+**Time:** about 15 minutes · **You will end with:** the tools installed and a test video made on your computer
 
 ## What you need
 
@@ -12,9 +12,9 @@
 
 Say:
 
-> Let's start step 00.
+> Start step 00.
 
-Your helper checks what you have, installs what's missing, sets up the video tool (Remotion) in a folder beside this
+Your helper checks what you have, installs what is missing, sets up the video tool (Remotion) in a folder beside this
 one, and makes a 3-second test video so you know everything works.
 
 ## Check before moving on

@@ -14,8 +14,8 @@ git clone --depth 1 https://github.com/NFTYoginis/your-animation-worker.git <nam
 cd <name> && rm -rf .git && git init -q -b main && git add -A && git commit -qm "Start from your-animation-worker"
 ```
 
-If that commit fails because git doesn't know who they are, ask for the name and email to use and set them inside the
-folder with `git config user.name` / `git config user.email`. Don't guess.
+If that commit fails because git does not know who they are, ask for the name and email to use and set them inside the
+folder with `git config user.name` / `git config user.email`. Do not guess.
 
 **If they want it on their GitHub too** and `gh` is signed in (`gh auth status` succeeds), ask first, then:
 

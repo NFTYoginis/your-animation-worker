@@ -1,6 +1,6 @@
 # Step 02 · Footage
 
-**Time:** about 10 minutes · **You'll end with:** the worker knowing where your pictures and clips come from
+**Time:** about 10 minutes · **You will end with:** the worker knowing where your pictures and clips come from
 
 ## Pick one
 
@@ -14,7 +14,7 @@ You can change this later.
 
 Say:
 
-> Let's do step 02.
+> Start step 02.
 
 ## Check before moving on
 

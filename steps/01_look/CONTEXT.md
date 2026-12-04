@@ -10,7 +10,7 @@
 2. If they share a picture or a site, take colors from it and say which hex codes you picked.
 3. Rewrite the palette, typography and motion sections of `reference/visual-system.md` with their answers. **Delete the
    placeholder phrase** ("Replace this with your brand's palette and type system") only once every section is filled:
-   that's what opens the worker's render gate.
+   that is what opens the worker's render gate.
 4. Render one still frame (a title card with their name or brand) in the new style and show it.
 
 ## Output

@@ -7,7 +7,7 @@ normal way: write a brief, paste one line (see `../CLAUDE.md`). These steps are 
 ## Where am I?
 
 Check `steps/*/output/*.md` in order. The first step without a file whose front matter says `status: done` is the
-current step. If the person asks "Where am I?", say the step's name and what's left in it.
+current step. If the person asks "Where am I?", say the step's name and what is left in it.
 
 | Step | Folder | Done when this file says `status: done` |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ current step. If the person asks "Where am I?", say the step's name and what's l
 
 1. **One step at a time.** Finish it, show the result and wait for their OK ("Next step") before going on.
 2. **Their words only.** Never invent a fact, name, claim or number for their video. Ask, or leave it out.
-3. **One question at a time** in interviews. Offer two or three short example answers when they're stuck.
+3. **One question at a time** in interviews. Offer two or three short example answers when they are stuck.
 4. **Plain talk.** Tell them what to click or say, not how the tooling works.
 5. **Ask before spending.** Paid voice, footage or AI-video tools cost money on their accounts. Say the cost and wait for a yes.
 6. **No secrets in files.** API keys go in `.env` only (it is gitignored). Never echo a key back.
