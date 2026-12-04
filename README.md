@@ -1,4 +1,82 @@
+<div align="center">
+
 # your-animation-worker
+
+**Write a one-page brief. Get a finished video.**<br>
+A video worker for Claude Code: it turns your script into a timed, animated MP4 in your colors and fonts.
+
+<img src=".github/assets/demo.gif" alt="A six-second demo this worker rendered from a brief: a line of script becomes a timed caption, then a closing card" width="300">
+
+[**Start yours ↓**](#make-your-own-in-one-message) · [**Landing page**](https://nftyoginis.github.io/your-animation-worker/) · [**The brief behind this demo**](examples/script-to-screen-demo-brief.md)
+
+![Code needed](https://img.shields.io/badge/code_needed-none-7d9a83?style=flat-square) ![Time](https://img.shields.io/badge/first_video-about_1_hour-7d9a83?style=flat-square) ![License MIT](https://img.shields.io/badge/license-MIT-7d9a83?style=flat-square)
+
+</div>
+
+---
+
+## Make your own in one message
+
+Open [Claude Code](https://claude.com/claude-code) and paste:
+
+```text
+Make me my own video worker from https://github.com/NFTYoginis/your-animation-worker
+```
+
+Your helper makes your own copy, then walks you through six short steps. It asks you questions, sets up the tools and
+makes your first video. You check each step before it moves on.
+
+**You will need:** Claude Code · [Node.js](https://nodejs.org/) and ffmpeg (your helper checks and installs them) · a free [GitHub](https://github.com/) account if you want your copy online
+
+---
+
+## The six steps
+
+Each step is a folder with a short page for you and exact instructions for your helper. Lost? Say **"Where am I?"**
+
+| | Step | What happens | Time |
+|---|---|---|---|
+| 00 | [**Setup**](steps/00_setup/) | Tools installed, a test video made | ~15 min |
+| 01 | [**Look**](steps/01_look/) | Your colors, fonts and motion style, saved once | ~10 min |
+| 02 | [**Footage**](steps/02_footage/) | Words only, your own clips, or free stock video | ~10 min |
+| 03 | [**First brief**](steps/03_first-brief/) | Your helper interviews you into a one-page plan | ~10 min |
+| 04 | [**Render**](steps/04_render/) | The worker makes your video | ~10 min |
+| 05 | [**Check**](steps/05_check/) | Measured against the brief, ready to post | ~5 min |
+
+After that, every new video is one brief and one line: `Read the brief at briefs/<your-file>.md and execute.`
+
+### Why it stays cheap
+
+- **One brief, one video.** The worker makes what the brief says and nothing more, so no surprise variants and no wasted renders.
+- **It reads only what the job needs.** A routing file names which reference files each kind of video loads. Long files are read in slices.
+- **The heavy work runs outside Claude.** Remotion and ffmpeg render the frames. Claude writes the plan and checks the result.
+- **It checks by measuring.** Length, shape and sound are read as text with `ffprobe`. When it has to look, it makes one sheet of nine frames instead of looking at each one.
+
+---
+
+<details>
+<summary><b>Questions</b></summary>
+
+<br>
+
+**Do I need to code?**
+No. Your helper runs the commands and edits the files. You answer questions and watch the result.
+
+**Does it cost anything?**
+The worker, ffmpeg and Node are free. Remotion is free for individuals and small teams. Paid voice or stock tools are optional, and your helper asks before spending anything. Check [Remotion's license](https://www.remotion.dev/license) if you are a company.
+
+**Can it use my voice?**
+Yes: record yourself and name the file in your brief. It will not clone anyone else's voice.
+
+**Does it work in a Claude Project on claude.ai?**
+The worker files do, for planning and briefs. Rendering needs Claude Code on your computer.
+
+</details>
+
+<details>
+<summary><b>The full worker reference</b> (how it works, file map, rules, manual setup)</summary>
+
+<br>
 
 A voice-to-video Claude worker, ICM-structured, fork-ready. Dispatched a brief, renders a short MP4 via Remotion. MIT licensed.
 
@@ -12,7 +90,7 @@ There are other Claude-worker starter kits. This one is opinionated about five t
 
 1. **ICM rigor.** The three always-relevant files — `CLAUDE.md`, `CONTEXT.md`, `STATUS.md` — plus `identity.md`, `rules.md`, `examples.md`, and `reference/`. Not "a CLAUDE.md and hope." Structural, named, enforced.
 2. **60-30-10 layer separation.** Infrastructure / Orchestration / AI, in the corrected definition (see `reference/icm-layer-model.md`). AI is the 10%; the other 90% lives in Remotion, ffmpeg, your footage source, your hosting — outside Claude. Most kits make Claude the whole stack. This one keeps it in its lane.
-3. **Brief-as-contract dispatch.** Clean role boundary between orchestrator and worker. The worker is meant to be called, not driven free-form. The brief is durable, audit-trail-friendly, and complete-or-refused — no "I'll do my best with what's missing." Especially important for video, where wrong renders cost real money in Pexels quota + voice-clone API charges + render compute.
+3. **Brief-as-contract dispatch.** Clean role boundary between orchestrator and worker. The worker is meant to be called, not driven free-form. The brief is durable, audit-trail-friendly, and complete-or-refused — no "I will do my best with what is missing." Especially important for video, where wrong renders cost real money in Pexels quota + voice-clone API charges + render compute.
 4. **Pages-ready landing.** Every repo IS its own marketing surface. Push it, enable GitHub Pages from `/docs`, public URL in sixty seconds.
 5. **Tied to a real article series.** The architecture is documented in the operator-AI series, starting with "I burned 800,000 tokens on one daily routine." Read the article for the receipts; read this repo for the code that runs the fix.
 
@@ -59,7 +137,7 @@ npm install remotion @remotion/cli @remotion/google-fonts @remotion/media-utils
 npx remotion init
 ```
 
-You'll also need `ffmpeg` installed locally (`brew install ffmpeg` on macOS, `apt install ffmpeg` on Linux). See [reference/remotion-pipeline.md](reference/remotion-pipeline.md) for the composition shapes the worker expects.
+You will also need `ffmpeg` installed locally (`brew install ffmpeg` on macOS, `apt install ffmpeg` on Linux). See [reference/remotion-pipeline.md](reference/remotion-pipeline.md) for the composition shapes the worker expects.
 
 ### 3. Configure the visual system and footage source
 
@@ -89,7 +167,7 @@ Copy `briefs/_BRIEF-TEMPLATE.md` to `briefs/<today>-<slug>.md`. Fill the seven s
 6. Success criteria
 7. Refusal context (if relevant)
 
-The brief should fit on one screen. If yours is sprawling, you're orchestrating in the wrong place — split it.
+The brief should fit on one screen. If yours is sprawling, you are orchestrating in the wrong place — split it.
 
 ### 6. Dispatch
 
@@ -99,7 +177,7 @@ Paste this into the Claude session:
 Read the brief at briefs/<your-filename>.md and execute.
 ```
 
-That's the entire dispatch. The worker takes it from there: reads STATUS, reads the brief, reads the visual system + footage source, runs the pre-flight checklist (six items for animation, one more than the content worker because voice source is per-brief), constructs the composition props, invokes Remotion, self-verifies, updates STATUS, hands back the path to the rendered MP4.
+That is the entire dispatch. The worker takes it from there: reads STATUS, reads the brief, reads the visual system + footage source, runs the pre-flight checklist (six items for animation, one more than the content worker because voice source is per-brief), constructs the composition props, invokes Remotion, self-verifies, updates STATUS, hands back the path to the rendered MP4.
 
 ---
 
@@ -131,19 +209,19 @@ your-animation-worker/
 
 ---
 
-## What this worker doesn't do
+## What this worker does not do
 
 The full list is in [rules.md](rules.md). Headline items:
 
-- Doesn't orchestrate. Doesn't pick its own topics, set its own publish dates, or dispatch other workers.
-- Doesn't invent facts. If a brief asks for a claim the brief doesn't ground, the worker writes a question file and stops.
-- Doesn't render in an unconfigured visual system. Empty `reference/visual-system.md` or unedited placeholder triggers a refusal.
-- Doesn't pull footage from un-configured sources. Pexels (with the configured API key) or operator-supplied assets only — no scraping random footage off the internet.
-- Doesn't clone a real third party's voice without explicit consent confirmation in the brief.
-- Doesn't deepfake real faces. Operator's own face or stock people in licensed footage only.
-- Doesn't fabricate product demos. A demo can only show capabilities the operator confirms exist.
-- Doesn't render content for high-harm domains without explicit operator authorization in the brief.
-- Doesn't extend scope. One brief, one render. No bonus variants.
+- Does not orchestrate. Does not pick its own topics, set its own publish dates, or dispatch other workers.
+- Does not invent facts. If a brief asks for a claim the brief does not ground, the worker writes a question file and stops.
+- Does not render in an unconfigured visual system. Empty `reference/visual-system.md` or unedited placeholder triggers a refusal.
+- Does not pull footage from un-configured sources. Pexels (with the configured API key) or operator-supplied assets only — no scraping random footage off the internet.
+- Does not clone a real third party's voice without explicit consent confirmation in the brief.
+- Does not deepfake real faces. Operator's own face or stock people in licensed footage only.
+- Does not fabricate product demos. A demo can only show capabilities the operator confirms exist.
+- Does not render content for high-harm domains without explicit operator authorization in the brief.
+- Does not extend scope. One brief, one render. No bonus variants.
 
 When any refusal gate fires, the worker writes `briefs/questions/<slug>-question.md` with verbatim quotes from the brief and the specific information needed to proceed. Then it stops.
 
@@ -151,7 +229,7 @@ When any refusal gate fires, the worker writes `briefs/questions/<slug>-question
 
 ## A note on MP4s and repo size
 
-Rendered MP4s are not committed. They're gitignored (`*.mp4`, `output/`) for repo hygiene — a 30-second vertical at h.264 CRF 18 is roughly 8-15MB, and a year of weekly renders would balloon the repo past comfortable clone size.
+Rendered MP4s are not committed. They are gitignored (`*.mp4`, `output/`) for repo hygiene — a 30-second vertical at h.264 CRF 18 is roughly 8-15MB, and a year of weekly renders would balloon the repo past comfortable clone size.
 
 Where the MP4s actually live:
 
@@ -166,7 +244,7 @@ The repo carries render *receipts* (the props, the command, the verification tab
 ## Push to GitHub + enable Pages
 
 ```bash
-# 1. Initialize the repo (if you haven't already)
+# 1. Initialize the repo (if you have not already)
 git init
 git add .
 git commit -m "Initial commit"
@@ -184,7 +262,7 @@ gh api repos/<your-username>/your-animation-worker/pages \
 open https://<your-username>.github.io/your-animation-worker/
 ```
 
-If `gh` CLI isn't authenticated, use the GitHub web UI: Settings → Pages → Source = `main` branch, `/docs` folder → Save.
+If `gh` CLI is not authenticated, use the GitHub web UI: Settings → Pages → Source = `main` branch, `/docs` folder → Save.
 
 ---
 
@@ -204,7 +282,7 @@ The three pair naturally — content writes the script, design produces the titl
 
 The architecture is documented in:
 
-- **Article 1** — "I burned 800,000 tokens on one daily routine. Here's the architecture that killed it." ([read it](https://thequietai.com/writing/token-burn-daily-routine))
+- **Article 1** — "I burned 800,000 tokens on one daily routine. Here is the architecture that killed it." ([read it](https://thequietai.com/writing/token-burn-daily-routine))
 
 Future articles will link from this section as they publish.
 
@@ -223,3 +301,5 @@ MIT. See [LICENSE](LICENSE). Replace `<YOUR NAME OR HANDLE>` in the copyright li
 ---
 
 Last updated: 2026-05-14.
+
+</details>
