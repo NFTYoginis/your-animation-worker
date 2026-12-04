@@ -23,4 +23,4 @@ status: done
 ```
 
 ## Person checks
-They'd post it.
+They would post it.
