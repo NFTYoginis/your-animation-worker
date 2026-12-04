@@ -28,3 +28,6 @@ build/
 # Pexels / footage caches the operator may build up locally
 footage-cache/
 voice-cache/
+
+# Guided first-run step records are kept (the output/ rule above would hide them)
+!steps/*/output/

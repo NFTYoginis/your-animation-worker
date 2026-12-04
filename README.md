@@ -1,4 +1,82 @@
+<div align="center">
+
 # your-animation-worker
+
+**Write a one-page brief. Get a finished video.**<br>
+A video worker for Claude Code: it turns your script into a timed, animated MP4 in your colors and fonts.
+
+<img src=".github/assets/demo.gif" alt="A six-second demo this worker rendered from a brief: a line of script becomes a timed caption, then a closing card" width="300">
+
+[**Start yours ↓**](#make-your-own-in-one-message) · [**Landing page**](https://nftyoginis.github.io/your-animation-worker/) · [**The brief behind this demo**](examples/script-to-screen-demo-brief.md)
+
+![Code needed](https://img.shields.io/badge/code_needed-none-7d9a83?style=flat-square) ![Time](https://img.shields.io/badge/first_video-about_1_hour-7d9a83?style=flat-square) ![License MIT](https://img.shields.io/badge/license-MIT-7d9a83?style=flat-square)
+
+</div>
+
+---
+
+## Make your own in one message
+
+Open [Claude Code](https://claude.com/claude-code) and paste:
+
+```text
+Make me my own video worker from https://github.com/NFTYoginis/your-animation-worker
+```
+
+Your helper makes your own copy, then walks you through six short steps. It asks you questions, sets up the tools and
+makes your first video. You check each step before it moves on.
+
+**You'll need:** Claude Code · [Node.js](https://nodejs.org/) and ffmpeg (your helper checks and installs them) · a free [GitHub](https://github.com/) account if you want your copy online
+
+---
+
+## The six steps
+
+Each step is a folder with a short page for you and exact instructions for your helper. Lost? Say **"Where am I?"**
+
+| | Step | What happens | Time |
+|---|---|---|---|
+| 00 | [**Setup**](steps/00_setup/) | Tools installed, a test video made | ~15 min |
+| 01 | [**Look**](steps/01_look/) | Your colors, fonts and motion style, saved once | ~10 min |
+| 02 | [**Footage**](steps/02_footage/) | Words only, your own clips, or free stock video | ~10 min |
+| 03 | [**First brief**](steps/03_first-brief/) | Your helper interviews you into a one-page plan | ~10 min |
+| 04 | [**Render**](steps/04_render/) | The worker makes your video | ~10 min |
+| 05 | [**Check**](steps/05_check/) | Measured against the brief, ready to post | ~5 min |
+
+After that, every new video is one brief and one line: `Read the brief at briefs/<your-file>.md and execute.`
+
+### Why it stays cheap
+
+- **One brief, one video.** The worker makes what the brief says and nothing more, so no surprise variants and no wasted renders.
+- **It reads only what the job needs.** A routing file names which reference files each kind of video loads. Long files are read in slices.
+- **The heavy work runs outside Claude.** Remotion and ffmpeg render the frames. Claude writes the plan and checks the result.
+- **It checks by measuring.** Length, shape and sound are read as text with `ffprobe`. When it has to look, it makes one sheet of nine frames instead of looking at each one.
+
+---
+
+<details>
+<summary><b>Questions</b></summary>
+
+<br>
+
+**Do I need to code?**
+No. Your helper runs the commands and edits the files. You answer questions and watch the result.
+
+**Does it cost anything?**
+The worker, ffmpeg and Node are free. Remotion is free for individuals and small teams. Paid voice or stock tools are optional, and your helper asks before spending anything. Check [Remotion's license](https://www.remotion.dev/license) if you're a company.
+
+**Can it use my voice?**
+Yes: record yourself and name the file in your brief. It won't clone anyone else's voice.
+
+**Does it work in a Claude Project on claude.ai?**
+The worker files do, for planning and briefs. Rendering needs Claude Code on your computer.
+
+</details>
+
+<details>
+<summary><b>The full worker reference</b> (how it works, file map, rules, manual setup)</summary>
+
+<br>
 
 A voice-to-video Claude worker, ICM-structured, fork-ready. Dispatched a brief, renders a short MP4 via Remotion. MIT licensed.
 
@@ -223,3 +301,5 @@ MIT. See [LICENSE](LICENSE). Replace `<YOUR NAME OR HANDLE>` in the copyright li
 ---
 
 Last updated: 2026-05-14.
+
+</details>
